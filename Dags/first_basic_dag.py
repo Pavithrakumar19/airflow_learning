@@ -2,7 +2,7 @@ import pendulum
 from airflow.sdk import dag,task
 
 @dag(
-    dag_id="deco_dag",
+    dag_id="first_dag",
     schedule="@daily",
     start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
     catchup=False,
@@ -30,4 +30,5 @@ def first_dag():
     first>>second>>third
 
 #instanticiating the dag
+
 first_dag()        
